@@ -376,11 +376,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1775876918,
-        "narHash": "sha256-/MCmFfS1pHUlib8oo9+MecKiotW4LhP7bhYcNdLs+Cg=",
+        "lastModified": 1794684011,
+        "narHash": "sha256-vpA/gn7ipa+u6c+xycmhfN+HWmUWadSickzYg1d8pN0=",
         "owner": "berkeleytrue",
         "repo": "taskbane",
-        "rev": "128b356b9b39d89b2d05a6b9e7b0ea45673159b7",
+        "rev": "f5a69286e0a47ef353c782bf7df3b80f2b1ef006",
         "type": "github"
       },
       "original": {
