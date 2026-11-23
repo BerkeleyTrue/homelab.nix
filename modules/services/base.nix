@@ -12,12 +12,14 @@
       forgejo
       home-assistant
       lubelogger
+      navidrome
       openssh
       tailscale
       task
       taskbane
       tiab
       traefik
+      yubal
     ];
   };
 }

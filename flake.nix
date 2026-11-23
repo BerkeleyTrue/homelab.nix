@@ -18,6 +18,8 @@
     taskbane.url = "github:berkeleytrue/taskbane";
     taskbane.inputs.nixpkgs.follows = "nixpkgs";
 
+    yubal.url = "git+https://forgejo.r3dm.com/bt/yubal.nix";
+
     # utils
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
