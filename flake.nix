@@ -9,6 +9,8 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
 
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
     tiab.url = "github:berkeleytrue/tiab";
     tiab.inputs.nixpkgs.follows = "nixpkgs";
 

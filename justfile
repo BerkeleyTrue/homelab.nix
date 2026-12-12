@@ -6,37 +6,43 @@ profile := `echo "$(whoami)@$(uname -n)"`
 default:
   @just --list
 
-[group('desktop')]
+[group('hl-desktop')]
 build: 
   nix build .\#homeConfigurations."{{profile}}".activationPackage
 
-[group('desktop')]
+[group('hl-desktop')]
 build-debug: 
   nix build .#homeConfigurations.{{profile}}.activationPackage --show-trace --verbose
 
-[group('desktop')]
+[group('hl-desktop')]
 switch:
   ./result/home-path/bin/home-manager switch --flake .
 
-[group('desktop')]
+[group('hl-desktop')]
 switch-debug: 
   ./result/sw/bin/darwin-rebuild switch --flake . --show-trace --verbose
 
+# host defaults to the machine you run on; pass a name to target another (e.g. scytale)
 [group('os')]
-build-os:
-  sudo nixos-rebuild switch --flake .
+build-os host=hostname:
+  sudo nixos-rebuild switch --flake .#{{host}}
 
 [group('os')]
-build-os-debug:
-  sudo nixos-rebuild switch --flake . --show-trace --verbose
+build-os-debug host=hostname:
+  sudo nixos-rebuild switch --flake .#{{host}} --show-trace --verbose
 
 [group('os')]
-build-os-dry-run:
-  sudo nixos-rebuild switch --flake . --dry-run
+build-os-dry-run host=hostname:
+  sudo nixos-rebuild switch --flake .#{{host}} --dry-run
 
 [group('os')]
-build-os-check:
-  nix build .#nixosConfigurations.homelab.config.system.build.toplevel
+build-os-check host=hostname:
+  nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
+
+# Build the aarch64 SD-card image to flash the Pi (Pi uses an SD image, not an ISO)
+[group('os')]
+build-image:
+  nix build .#nixosConfigurations.scytale.config.system.build.sdImage
 
 # Update all the flake inputs
 [group('nix')]
