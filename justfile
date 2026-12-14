@@ -39,10 +39,10 @@ build-os-dry-run host=hostname:
 build-os-check host=hostname:
   nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
 
-# Build the aarch64 SD-card image to flash the Pi (Pi uses an SD image, not an ISO)
+# Build the aarch64 SD-card image to flash a Pi 
 [group('os')]
-build-image:
-  nix build .#nixosConfigurations.scytale.config.system.build.sdImage
+build-image host="scytale":
+  nix build .#nixosConfigurations.{{host}}.config.system.build.sdImage
 
 # Update all the flake inputs
 [group('nix')]

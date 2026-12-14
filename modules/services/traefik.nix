@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.modules.nixos.traefik = {
     config,
     lib,
@@ -8,6 +8,10 @@
     group = config.users.users.traefik.group;
     public_url = config.traefik.public_url;
   in {
+    # Per-host reverse-proxy routers live with their host and are pulled in
+    # here (traefik runs on homelab).
+    imports = with self.modules.nixos; [graff-traefik];
+
     options.traefik.public_url = lib.mkOption {
       type = lib.types.str;
       readOnly = true;
