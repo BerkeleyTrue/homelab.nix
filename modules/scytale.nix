@@ -24,10 +24,6 @@ in {
     nixpkgs.config.allowUnfree = true;
     system.stateVersion = "26.05";
 
-    # 10.6.7.12 is handed out by a DHCP reservation on the router, keyed to
-    # this host's Ethernet MAC.
-
-    # Networking is ethernet-only (PoE).
     hardware.deviceTree.overlays = [
       {
         name = "disable-wifi";
@@ -37,18 +33,10 @@ in {
   };
 
   configurations.nixos.scytale = {
-    modules = with self.modules.nixos;
-      [
-        coredns
-        locale
-        networking
-        nix
-        openssh
-        scytale
-        security
-        tailscale
-        user
-      ]
-      ++ [self.modules.nixos.system];
+    modules = with self.modules.nixos; [
+      base
+      scytale
+      coredns
+    ];
   };
 }

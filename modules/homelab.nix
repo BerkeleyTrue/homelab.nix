@@ -9,6 +9,7 @@ in {
   }: {
     homelab.hostName = "homelab";
     homelab.username = username;
+    services.xserver.xkb.layout = "us";
     nixpkgs.hostPlatform = system;
     nixpkgs.config.allowUnfree = true;
     system.stateVersion = "24.05";
@@ -41,20 +42,28 @@ in {
   };
 
   configurations.nixos.homelab = {
-    modules = with self.modules.nixos;
-      [
-        boot
-        homelab
-        locale
-        networking
-        nix
-        security
-        services-base
-        snapraid-homelab
-        sops
-        user
-      ]
-      ++ [self.modules.nixos.system];
+    modules = with self.modules.nixos; [
+      base
+      boot
+      homelab
+      snapraid-homelab
+      sops
+
+      # services (homelab only)
+      adguard
+      atticd
+      audiobookshelf
+      concarne
+      forgejo
+      home-assistant
+      lubelogger
+      navidrome
+      task
+      taskbane
+      tiab
+      traefik
+      yubal
+    ];
   };
 
   flake.modules.homeManager.homelab = {
