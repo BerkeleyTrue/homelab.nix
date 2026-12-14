@@ -39,10 +39,12 @@ build-os-dry-run host=hostname:
 build-os-check host=hostname:
   nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
 
-# Build the aarch64 SD-card image to flash a Pi 
+# Build the aarch64 SD-card image to flash a Pi (emulated via qemu-user-static).
+# Requires qemu aarch64 binfmt registered on the host; berkeleytrue is a nix
+# trusted-user, so --extra-platforms is honored without editing nix.conf.
 [group('os')]
 build-image host="scytale":
-  nix build .#nixosConfigurations.{{host}}.config.system.build.sdImage
+  nix build .#nixosConfigurations.{{host}}.config.system.build.sdImage --extra-platforms aarch64-linux
 
 # Update all the flake inputs
 [group('nix')]
