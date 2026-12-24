@@ -1,26 +1,16 @@
 {
   self,
-  inputs,
   ...
 }: let
   username = "bt";
-  system = "aarch64-linux";
 in {
   flake.modules.nixos.graff = {
     lib,
     pkgs,
-    modulesPath,
     ...
   }: {
-    imports = [
-      inputs.nixos-hardware.nixosModules.raspberry-pi-4
-      (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
-    ];
-
     homelab.hostName = "graff";
     homelab.username = username;
-    nixpkgs.hostPlatform = system;
-    nixpkgs.config.allowUnfree = true;
     system.stateVersion = "26.05";
 
     # Arducam OV5647
@@ -91,6 +81,7 @@ in {
   configurations.nixos.graff = {
     modules = with self.modules.nixos; [
       base
+      rpiSdImage
       graff
     ];
   };
