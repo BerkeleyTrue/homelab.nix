@@ -45,6 +45,11 @@ build-os-check host=hostname:
 [group('os')]
 build-image host="scytale":
   nix build .#nixosConfigurations.{{host}}.config.system.build.sdImage --extra-platforms aarch64-linux
+  mkdir -p images
+  # 'result' is a read-only store symlink; copy the image out with the host
+  # name in the filename so multiple hosts' images coexist.
+  install -m 644 result/sd-image/*.img.zst images/{{host}}.img.zst
+  @echo "image: images/{{host}}.img.zst"
 
 # Update all the flake inputs
 [group('nix')]
